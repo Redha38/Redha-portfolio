@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio · BUT GEII · ESE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Pour personnaliser : modifie PROFILE, LCD et PROJECTS dans le <script> en bas */
+:root{color-scheme:dark;--bg:#04100b;--mask:#0c4632;--cu:#c9a24a;--ink:#e6f2e8;--dim:#8db8a3;--acc:#5cf2c3;--hot:#ffb23e;--blue:#6db3ff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#0b2a1f,var(--bg));color:var(--ink);font:15px/1.6 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;min-height:100vh}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 48px}
+h1,h2{font-family:'Chakra Petch',system-ui,sans-serif;margin:0}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.1;font-weight:700;letter-spacing:.5px}
+.role{color:var(--dim);margin:8px 0 22px;max-width:62ch}
+.board{border-radius:26px;padding:6px;background:#031009;box-shadow:0 0 0 1px #12503a,0 30px 80px #000a}
+svg{display:block;width:100%;height:auto}
+.cu{stroke:var(--cu);stroke-width:3;fill:none;opacity:.5;stroke-linecap:round;stroke-linejoin:round;transition:opacity .3s}
+.sig{stroke:var(--acc);stroke-width:2;fill:none;stroke-dasharray:4 16;opacity:.35;animation:flow 1.2s linear infinite}
+.on .cu{opacity:1}.on .sig{stroke:var(--hot);opacity:1}
+@keyframes flow{to{stroke-dashoffset:-40}}
+@keyframes blink{50%{opacity:.15}}
+.led{animation:blink 1.4s steps(1) infinite}
+.silk{fill:var(--ink);font:11px 'JetBrains Mono',monospace;opacity:.8}
+.part{cursor:pointer;outline:none}
+.part .body{transition:stroke .2s,filter .2s}
+.part:hover .body,.part:focus-visible .body,.part.sel .body{stroke:var(--acc);filter:drop-shadow(0 0 7px #5cf2c399)}
+.part.sel .lbl{fill:var(--acc);opacity:1}
+.cur{animation:blink 1s steps(1) infinite}
+.hint{fill:var(--acc);font:12px 'JetBrains Mono',monospace;animation:blink 2s steps(1) infinite}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 14px}
+nav button{font:inherit;font-size:13px;color:var(--ink);background:#08241a;border:1px solid #1c5b43;border-radius:8px;padding:8px 12px;cursor:pointer}
+nav button:hover{border-color:var(--acc)}
+nav button[aria-pressed=true]{background:var(--acc);color:#02130c;border-color:var(--acc);font-weight:700}
+button:focus-visible,a:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.ds{background:#07211a;border:1px solid #1c5b43;border-radius:14px;padding:22px clamp(16px,3vw,32px) 26px;animation:in .35s ease}
+@keyframes in{from{opacity:.2;transform:translateY(6px)}}
+.ds header{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:baseline;border-bottom:1px dashed #1c5b43;padding-bottom:12px;margin-bottom:16px}
+.ref{background:var(--cu);color:#1a1200;font-weight:700;padding:1px 8px;border-radius:4px}
+h2{font-size:clamp(20px,3vw,28px)}
+.sub{color:var(--dim);width:100%;margin:0}
+.st{margin-left:auto;font-size:12px;border:1px solid;border-radius:20px;padding:1px 10px}
+.st.done{color:var(--acc)}.st.wip{color:var(--hot)}.st.free{color:var(--blue)}
+.ds p{max-width:68ch;margin:0 0 18px}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 22px;margin:0 0 18px;font-size:14px}
+dt{color:var(--dim)}dd{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12px;border:1px solid #2a7a5a;border-radius:5px;padding:2px 9px;color:#bfe9d6}
+footer{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 22px;color:var(--dim);font-size:13px;align-items:center}
+footer a{color:var(--acc);text-decoration:none;border-bottom:1px solid #2a7a5a}
+footer a:hover{border-color:var(--acc)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1 id="name"></h1>
+<p class="role" id="role"></p>
+
+<div class="board">
+<svg viewBox="0 0 1000 660" role="img" aria-label="Carte électronique interactive : chaque composant ouvre un projet">
+<defs>
+ <linearGradient id="mask" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e5039"/><stop offset="1" stop-color="#093626"/></linearGradient>
+ <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" stroke-opacity=".035"/></pattern>
+ <pattern id="px" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#16300a" opacity=".12"/></pattern>
+ <linearGradient id="chip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262c2d"/><stop offset="1" stop-color="#101415"/></linearGradient>
+ <symbol id="res" viewBox="0 0 40 14"><path d="M0 7h6M34 7h6" stroke="#cfd6d0" stroke-width="2"/><rect x="6" y="1" width="28" height="12" rx="3" fill="#cbb98a"/><rect x="11" y="1" width="3" height="12" fill="#7b3f00"/><rect x="17" y="1" width="3" height="12" fill="#111"/><rect x="23" y="1" width="3" height="12" fill="#e03b2e"/><rect x="29" y="1" width="3" height="12" fill="#c9a24a"/></symbol>
+</defs>
+
+<rect x="10" y="10" width="980" height="640" rx="22" fill="url(#mask)" stroke="#16805c"/>
+<rect x="10" y="10" width="980" height="640" rx="22" fill="url(#grid)"/>
+<g fill="#031009" stroke="var(--cu)" stroke-width="3"><circle cx="38" cy="38" r="9"/><circle cx="962" cy="38" r="9"/><circle cx="38" cy="622" r="9"/><circle cx="962" cy="622" r="9"/></g>
+
+<!-- Sérigraphie -->
+<text class="silk" x="60" y="62" font-size="16" font-weight="700">BUT GEII</text>
+<text class="silk" x="60" y="82">Électronique &amp; Systèmes</text>
+<text class="silk" x="60" y="98">Embarqués · parcours ESE</text>
+<text class="silk" x="60" y="130">REV 2A · PORTFOLIO v1.0</text>
+<text class="hint" x="728" y="100">▸ clique un composant</text>
+
+<!-- Pistes générées par JS -->
+<g id="traces"></g>
+<g id="tr-lcd"></g>
+
+<!-- Afficheur LCD 16x2 -->
+<g>
+ <rect x="300" y="40" width="400" height="130" rx="8" fill="#101313" stroke="#2c3535"/>
+ <rect x="320" y="58" width="360" height="94" rx="3" fill="#a6d85a"/>
+ <rect x="320" y="58" width="360" height="94" fill="url(#px)"/>
+ <text id="l1" x="336" y="96" font-family="'JetBrains Mono',monospace" font-size="27" letter-spacing="2" fill="#16300a"></text>
+ <text id="l2" x="336" y="134" font-family="'JetBrains Mono',monospace" font-size="27" letter-spacing="2" fill="#16300a"></text>
+ <text class="silk" x="300" y="186" font-size="10">LCD1 · 16×2 · I²C</text>
+</g>
+
+<!-- Quartz + condensateurs -->
+<g>
+ <rect x="622" y="196" width="56" height="22" rx="11" fill="#b9c2c4" stroke="#6b7678"/>
+ <circle cx="700" cy="207" r="7" fill="#c9a24a"/><circle cx="722" cy="207" r="7" fill="#c9a24a"/>
+ <text class="silk" x="624" y="236" font-size="10">Y1 · C1 · C2</text>
+</g>
+
+<!-- Microcontrôleur -->
+<g id="mcu">
+ <g id="pins" fill="#cfd6d0"></g>
+ <rect x="410" y="235" width="180" height="180" rx="6" fill="url(#chip)" stroke="#3a4446"/>
+ <circle cx="424" cy="249" r="4" fill="#8a9496"/>
+ <text x="500" y="318" text-anchor="middle" font-family="'Chakra Petch',sans-serif" font-size="30" font-weight="700" fill="#e6f2e8">MCU</text>
+ <text x="500" y="340" text-anchor="middle" font-size="11" fill="#8db8a3">ARM Cortex-M</text>
+ <text x="500" y="372" text-anchor="middle" font-size="10" fill="#5f7a6f">ESE · 2A</text>
+ <text class="silk" x="412" y="428" font-size="10" dy="14">U1</text>
+</g>
+
+<!-- LED + résistances -->
+<g>
+ <use href="#res" x="302" y="408" width="40" height="14"/><use href="#res" x="302" y="428" width="40" height="14"/><use href="#res" x="302" y="448" width="40" height="14"/>
+ <circle class="led" cx="360" cy="415" r="6" fill="#5cf2c3" style="animation-duration:2s"/>
+ <circle class="led" cx="360" cy="435" r="6" fill="#ffb23e" style="animation-duration:.9s"/>
+ <circle class="led" cx="360" cy="455" r="6" fill="#ff5a5a" style="animation-duration:1.7s"/>
+ <text class="silk" x="372" y="418" font-size="9">PWR</text><text class="silk" x="372" y="438" font-size="9">RUN</text><text class="silk" x="372" y="458" font-size="9">COM</text>
+</g>
+<g>
+ <rect x="632" y="424" width="62" height="14" fill="#161a1a" stroke="#3a4446"/>
+ <g fill="#c9a24a"><rect x="637" y="428" width="6" height="6"/><rect x="647" y="428" width="6" height="6"/><rect x="657" y="428" width="6" height="6"/><rect x="667" y="428" width="6" height="6"/><rect x="677" y="428" width="6" height="6"/></g>
+ <text class="silk" x="632" y="454" font-size="10">J1 · SWD</text>
+</g>
+
+<!-- U2 : Robot suiveur de ligne -->
+<g class="part" data-id="line" tabindex="0" role="button" aria-label="Robot suiveur de ligne">
+ <rect class="body" x="40" y="230" width="250" height="190" rx="10" fill="#082c20" stroke="var(--cu)" stroke-width="2"/>
+ <rect x="82" y="250" width="166" height="104" rx="18" fill="#12503a" stroke="#c9a24a" stroke-opacity=".6"/>
+ <rect x="62" y="280" width="14" height="50" rx="3" fill="#0b0b0b"/><rect x="254" y="280" width="14" height="50" rx="3" fill="#0b0b0b"/>
+ <rect x="130" y="270" width="26" height="20" fill="#15191a" stroke="#3a4446"/><rect x="176" y="270" width="26" height="20" fill="#15191a" stroke="#3a4446"/><rect x="118" y="304" width="94" height="16" fill="#15191a" stroke="#3a4446"/>
+ <g fill="#1b1b1b" stroke="#ff6a6a"><circle cx="112" cy="340" r="5"/><circle cx="140" cy="340" r="5"/><circle cx="168" cy="340" r="5"/><circle cx="196" cy="340" r="5"/><circle cx="224" cy="340" r="5"/></g>
+ <path d="M52 398C110 398 120 372 165 372S230 398 280 392" stroke="#0a0a0a" stroke-width="9" fill="none" stroke-linecap="round"/>
+ <path d="M52 398C110 398 120 372 165 372S230 398 280 392" stroke="#e6f2e8" stroke-width="1.5" stroke-dasharray="6 8" fill="none"/>
+ <text class="silk lbl" x="40" y="440">U2 · Robot suiveur de ligne</text>
+</g>
+
+<!-- U3 : Serre connectée -->
+<g class="part" data-id="green" tabindex="0" role="button" aria-label="Serre connectée">
+ <rect class="body" x="710" y="230" width="250" height="190" rx="10" fill="#082c20" stroke="var(--cu)" stroke-width="2"/>
+ <circle cx="928" cy="256" r="8" fill="#ffb23e"/><path d="M928 238v-6M928 274v6M910 256h-6M946 256h6M915 243l-4-4M941 269l4 4M941 243l4-4M915 269l-4 4" stroke="#ffb23e" stroke-width="2"/>
+ <path d="M736 350V300L822 262L908 300V350Z" fill="#5cf2c3" fill-opacity=".08" stroke="#9fe3c8" stroke-width="2"/>
+ <path d="M822 350V310" stroke="#5cf2c3" stroke-width="3"/><path d="M822 332q-20-2-24-20q20 0 24 20zM822 320q20-2 24-20q-20 0-24 20z" fill="#5cf2c3"/>
+ <rect x="736" y="366" width="90" height="42" rx="4" fill="#15191a" stroke="#3a4446"/><rect x="844" y="366" width="90" height="42" rx="4" fill="#15191a" stroke="#3a4446"/>
+ <text x="781" y="391" text-anchor="middle" font-size="11" fill="#e6f2e8">SEN UV01</text><text x="889" y="391" text-anchor="middle" font-size="11" fill="#e6f2e8">BMP388</text>
+ <text class="silk lbl" x="710" y="440">U3 · Serre connectée</text>
+</g>
+
+<!-- U4 : Robot peintre -->
+<g class="part" data-id="paint" tabindex="0" role="button" aria-label="Robot peintre grande échelle">
+ <rect class="body" x="370" y="490" width="260" height="120" rx="10" fill="#082c20" stroke="var(--cu)" stroke-width="2"/>
+ <rect x="388" y="540" width="38" height="28" rx="5" fill="#15191a" stroke="#3a4446"/><circle cx="398" cy="574" r="6" fill="#0b0b0b"/><circle cx="418" cy="574" r="6" fill="#0b0b0b"/>
+ <rect x="436" y="520" width="20" height="46" rx="4" fill="#e24b4b"/><rect x="441" y="510" width="10" height="10" fill="#ddd"/>
+ <g fill="none" stroke-width="7" stroke-linecap="round"><path d="M470 525Q500 500 530 525T596 520" stroke="#ff5a5a"/><path d="M470 545Q500 520 530 545T596 540" stroke="#ffb23e"/><path d="M470 565Q500 540 530 565T596 560" stroke="#5cf2c3"/><path d="M470 585Q500 560 530 585T596 580" stroke="#6db3ff"/></g>
+ <path d="M606 506q-6 9 0 13q6-4 0-13z" fill="#6db3ff"/>
+ <text class="silk lbl" x="370" y="632">U4 · Robot peintre grande échelle</text>
+</g>
+
+<!-- Emplacement libre -->
+<g class="part" data-id="slot" tabindex="0" role="button" aria-label="Emplacement libre pour un prochain projet">
+ <rect class="body" x="40" y="490" width="250" height="120" rx="10" fill="none" stroke="#8db8a3" stroke-width="2" stroke-dasharray="7 6"/>
+ <g fill="#c9a24a" opacity=".7"><rect x="62" y="512" width="10" height="10"/><rect x="82" y="512" width="10" height="10"/><rect x="102" y="512" width="10" height="10"/><rect x="238" y="512" width="10" height="10"/><rect x="258" y="512" width="10" height="10"/></g>
+ <text x="165" y="568" text-anchor="middle" font-size="13" fill="#8db8a3">+ prochain projet</text>
+ <text class="silk lbl" x="40" y="632">U5 · Emplacement libre</text>
+</g>
+
+<!-- Alimentation -->
+<g>
+ <rect x="740" y="520" width="74" height="40" rx="4" fill="url(#chip)" stroke="#3a4446"/><text x="777" y="545" text-anchor="middle" font-size="11" fill="#e6f2e8">LDO 3V3</text>
+ <circle cx="842" cy="540" r="7" fill="#c9a24a"/><circle cx="866" cy="540" r="7" fill="#c9a24a"/>
+ <path d="M930 548H870M740 540H700V450" class="cu" style="opacity:.7"/>
+ <rect x="930" y="522" width="60" height="52" rx="3" fill="#b9c2c4" stroke="#6b7678"/><text x="960" y="553" text-anchor="middle" font-size="11" fill="#1a1f20" font-weight="700">USB-C</text>
+ <text class="silk" x="740" y="582" font-size="10">U6 · alim 5V → 3V3</text>
+</g>
+</svg>
+</div>
+
+<nav id="tabs" aria-label="Projets"></nav>
+<section class="ds" id="ds" aria-live="polite"></section>
+
+<footer>
+ <span>Me contacter :</span>
+ <a id="gh" href="#">GitHub</a><a id="li" href="#">LinkedIn</a><a id="ml" href="#">E-mail</a>
+</footer>
+</div>
+
+<script>
+const PROFILE={name:"Prénom NOM",role:"Étudiant en BUT GEII, 2e année, parcours Électronique et Systèmes Embarqués. Je conçois des cartes, je programme des microcontrôleurs et j'aime voir mes projets marcher pour de vrai.",github:"https://github.com/ton-pseudo",linkedin:"#",mail:"mailto:prenom.nom@mail.fr"};
+/* Chaque écran = 2 lignes de 16 caractères max */
+const LCD=[["Bonjour, je suis",PROFILE.name.slice(0,16)],["BUT GEII - 2A","Parcours ESE"],["3 projets OK","1 slot libre"],["Clique un compo-","sant du circuit"]];
+const PROJECTS={
+ line:{ref:"U2",title:"Robot suiveur de ligne",sub:"Conception PCB multi-cartes",status:["Terminé","done"],lcd:["U2 LINE-FOLLOWER","PCB routé : OK"],
+  desc:"À partir d'un schématique fourni, j'ai réalisé le PCB de plusieurs cartes du robot : placement des composants, routage des pistes et préparation à la fabrication. Un projet pour passer du schéma à une vraie carte.",
+  specs:[["Point de départ","Schématique fourni"],["Mon rôle","Routage des PCB"],["Cartes","Plusieurs, à détailler"],["Outil","KiCad / Altium (à préciser)"]],tags:["Conception PCB","Routage","Fabrication","Robotique"]},
+ green:{ref:"U3",title:"Serre connectée",sub:"Projet de domotique en cours",status:["En cours","wip"],lcd:["U3 SERRE","Mesures en cours"],
+  desc:"Une serre connectée qui adapte son environnement pour que les plantes poussent dans les meilleures conditions. Je mesure le rayonnement UV avec un SEN UV01, la pression et la température avec un BMP388.",
+  specs:[["Capteur UV","SEN UV01"],["Pression / temp.","BMP388"],["Objectif","Croissance optimale des plantes"],["Prochaine étape","Pilotage automatique (à préciser)"]],tags:["Domotique","Capteurs","Objets connectés","Mesure UV","Pression"]},
+ paint:{ref:"U4",title:"Robot peintre grande échelle",sub:"Projet de terminale",status:["Terminé","done"],lcd:["U4 PEINTRE","Spray OK :)"],
+  desc:"Pendant mon année de terminale, j'ai construit un robot capable de peindre à très grande échelle avec des bombes de peinture temporaire, effaçable à l'eau. Mon premier vrai projet d'ingénierie.",
+  specs:[["Année","Terminale"],["Échelle","Très grande surface"],["Peinture","Bombes temporaires, lavables à l'eau"],["Mon rôle","À préciser"]],tags:["Robotique","Grande échelle","Mécanique","Commande de moteurs"]},
+ slot:{ref:"U5",title:"Emplacement libre",sub:"Le prochain projet se soudera ici",status:["À venir","free"],lcd:["U5 LIBRE","Idées bienvenues"],
+  desc:"L'empreinte est prête. Pour ajouter un projet, copie un bloc dans PROJECTS, dessine un composant dans le SVG et relie-le au microcontrôleur.",
+  specs:[["Statut","Non soudé"],["Alimentation","3V3 disponible"]],tags:["Idée","Stage","Projet perso"]}
+};
+const NS="http://www.w3.org/2000/svg",$=s=>document.querySelector(s);
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+$("#name").textContent=PROFILE.name;$("#role").textContent=PROFILE.role;
+$("#gh").href=PROFILE.github;$("#li").href=PROFILE.linkedin;$("#ml").href=PROFILE.mail;
+
+/* Broches du MCU */
+const pins=$("#pins");
+for(let i=0;i<8;i++){const y=252+i*20,x=424+i*22;
+ el("rect",{x:396,y:y-3,width:14,height:6},pins);el("rect",{x:590,y:y-3,width:14,height:6},pins);
+ el("rect",{x:x-3,y:221,width:6,height:14},pins);el("rect",{x:x-3,y:415,width:6,height:14},pins)}
+/* Pistes : chaque groupe est relié à un projet */
+const T=$("#traces"),group=id=>{const g=el("g",{id:"tr-"+id},T);return g},add=(g,d)=>{el("path",{d,class:"cu"},g);el("path",{d,class:"sig"},g)};
+const gl=group("line"),gg=group("green"),gp=group("paint"),gc=$("#tr-lcd");
+[272,292,312,332].forEach((y,i)=>{add(gl,`M396 ${y}H${300-i*2}L${290}  ${y}`);add(gg,`M604 ${y}H710`)});
+[446,490,534,556].forEach((x,i)=>{add(gp,`M${x} 429V${455+i*3}L${x+(i<2?-6:6)} ${462+i*3}V490`)});
+for(let i=0;i<8;i++){const x=424+i*22;add(gc,`M${x} 221V200L${340+i*45} 182V170`)}
+[gl,gg,gp,gc].forEach(g=>g.classList.add("on"));
+const traceOf={line:gl,green:gg,paint:gp};
+
+/* Navigation */
+const tabs=$("#tabs");
+Object.keys(PROJECTS).forEach(id=>{const b=document.createElement("button");b.dataset.id=id;b.textContent=PROJECTS[id].ref+" · "+PROJECTS[id].title;b.onclick=()=>select(id);tabs.appendChild(b)});
+document.querySelectorAll(".part").forEach(p=>{const id=p.dataset.id;p.onclick=()=>select(id);p.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(id)}}});
+
+function select(id){
+ const p=PROJECTS[id];
+ document.querySelectorAll(".part").forEach(n=>n.classList.toggle("sel",n.dataset.id===id));
+ tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===id));
+ for(const k in traceOf)traceOf[k].classList.toggle("on",k===id);
+ const ds=$("#ds"),c=(t,txt)=>{const e=document.createElement(t);e.textContent=txt;return e};
+ const clone=ds.cloneNode(false);ds.replaceWith(clone);
+ const h=document.createElement("header");
+ h.append(c("span",p.ref),c("h2",p.title));
+ const st=c("span",p.status[0]);st.className="st "+p.status[1];h.append(st,c("p",p.sub));h.lastChild.className="sub";
+ clone.append(h,c("p",p.desc));
+ const dl=document.createElement("dl");p.specs.forEach(s=>dl.append(c("dt",s[0]),c("dd",s[1])));
+ const tg=document.createElement("div");tg.className="tags";p.tags.forEach(t=>tg.append(c("span",t)));
+ clone.append(dl,tg);clone.firstChild.firstChild.className="ref";
+ lcd(p.lcd,true);
+}
+
+/* Afficheur LCD */
+let n=0,hold=0;
+function lcd(m,pin){$("#l1").textContent=m[0];const l=$("#l2");l.textContent=m[1];el("tspan",{class:"cur"},l).textContent="▮";if(pin)hold=Date.now()+6000}
+lcd(LCD[0]);
+setInterval(()=>{if(Date.now()<hold)return;n=(n+1)%LCD.length;lcd(LCD[n])},3200);
+select("line");
+</script>
+</body>
+</html>
